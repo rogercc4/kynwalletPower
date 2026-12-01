@@ -124,7 +124,7 @@ Como visitante, quiero que el registro sea claro y utilizable tanto en escritori
 - **FR-017**: La interfaz DEBE funcionar desde 320 px de ancho sin desplazamiento horizontal.
 - **FR-018**: Los campos, errores, alertas y navegación DEBEN ser accesibles mediante teclado y tecnologías de asistencia, con etiquetas asociadas, foco visible y contraste suficiente para WCAG 2.1 nivel AA.
 - **FR-019**: La pantalla de registro DEBE estar disponible en `/registro`; abrir `/login` DEBE mostrar la pantalla de inicio de sesión existente.
-- **FR-020**: El sistema DEBE impedir la creación de otra cuenta con un correo ya registrado, ignorando mayúsculas y espacios periféricos, e informar el conflicto junto al correo.
+- **FR-020**: El sistema DEBE impedir la creación de otra cuenta con un correo ya registrado mediante este flujo durante la sesión actual, ignorando mayúsculas y espacios periféricos, e informar el conflicto junto al correo. Las cuentas configuradas en `VITE_DEMO_USERS` no forman parte de esta comprobación.
 
 ### Key Entities
 
@@ -142,10 +142,12 @@ Como visitante, quiero que el registro sea claro y utilizable tanto en escritori
 - **SC-004**: La pantalla puede operarse completamente con teclado y no presenta incumplimientos WCAG 2.1 AA en una auditoría automatizada de accesibilidad.
 - **SC-005**: En pruebas a 320 px de ancho y en escritorio, los controles y textos del flujo son utilizables sin desbordamiento horizontal y conservan la disposición prevista para cada tamaño.
 - **SC-006**: Ninguna contraseña queda expuesta en URLs, almacenamiento persistente del navegador, mensajes de error o registros de diagnóstico.
+- **SC-007**: Cada intento procesado por el caso de uso emite un evento de diagnóstico estructurado y actualiza un contador en memoria. Los eventos solo incluyen el tipo de evento, resultado y código de motivo permitido; nunca incluyen datos del formulario, correo, contraseña, confirmación ni excepciones sin filtrar.
 
 ## Assumptions
 
-- El repositorio no incluye un servicio real de registro ni backend. Para esta demostración, las cuentas nuevas se crean en memoria y están disponibles durante la sesión actual; se pierden al recargar o cerrar la aplicación. Esta funcionalidad no es apropiada para cuentas ni credenciales reales.
+- El repositorio no incluye un servicio real de registro ni backend. Para esta demostración, solo se conserva el correo normalizado en una colección de registro en memoria para impedir duplicados durante la sesión actual; el nombre y la contraseña se descartan al completar el intento. La colección se pierde al recargar o cerrar la aplicación. No se agregan cuentas a la autenticación ni permiten iniciar sesión. Esta funcionalidad no es apropiada para cuentas ni credenciales reales.
+- La unicidad de FR-020 se aplica a los registros creados mediante este flujo durante la sesión actual; las cuentas de autenticación demo configuradas en `VITE_DEMO_USERS` no forman parte de esa colección.
 - El límite máximo de contraseña es 128 caracteres y el nombre completo admite de 1 a 80 caracteres, siguiendo los límites usados por las cuentas de demostración existentes; el correo admite hasta 254 caracteres.
 - Los espacios periféricos del correo se eliminan antes de validarlo y compararlo; la contraseña se conserva exactamente como se ingresó.
 - `/login` representa la pantalla de inicio de sesión ya existente. Esta feature habilita la navegación hacia ella, pero no modifica su flujo de autenticación ni implementa recuperación de contraseña.

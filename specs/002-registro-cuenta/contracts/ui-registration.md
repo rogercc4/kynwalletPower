@@ -14,6 +14,7 @@ Contrato observable de pantalla y navegación para `/registro`, `/login` y `/`.
 | Atrás/adelante del navegador | Restaura la ruta de pantalla y no repite operaciones de registro |
 
 La navegación se implementa con History API y `popstate`; no se agrega una librería de routing. El estado de notificación de éxito se conserva solo en memoria de la aplicación y no incluye datos sensibles.
+El login y la autenticación existentes permanecen sin cambios; los registros nuevos no se convierten en credenciales utilizables en `/login`.
 
 ## Campos y accesibilidad
 

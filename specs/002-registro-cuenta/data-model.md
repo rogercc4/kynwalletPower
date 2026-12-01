@@ -1,6 +1,6 @@
 # Modelo de datos: Registro de cuenta KynWallet
 
-El flujo es de demostración y solo conserva las cuentas registradas en memoria durante la sesión actual de la aplicación. No se persisten contraseñas ni datos nuevos en almacenamiento del navegador. La memoria se descarta al recargar o cerrar la página.
+El flujo es de demostración y solo conserva los registros y diagnósticos en memoria durante la sesión actual de la aplicación. No se persisten contraseñas ni datos nuevos en almacenamiento del navegador. La memoria se descarta al recargar o cerrar la página. Los registros no se comparten con el adaptador de autenticación.
 
 ## RegistrationFormData (dominio)
 
@@ -28,25 +28,35 @@ Reglas compartidas:
 - Confirmación: comparación exacta.
 - Nombre: entre 1 y 80 caracteres después de recortar.
 - `acceptedTerms` requerido.
-- Un correo normalizado que ya exista no puede registrarse por segunda vez.
+- Un correo normalizado ya registrado por este flujo durante la sesión actual no puede registrarse por segunda vez; las cuentas `VITE_DEMO_USERS` se excluyen.
 
-## DemoAccount (existente)
+## RegistrationRecord (registro)
 
-Cuenta disponible en el adaptador de autenticación demo:
+Registro mínimo conservado solo para prevenir duplicados durante la sesión:
 
 | Campo | Tipo | Descripción |
 |---|---|---|
-| `email` | string | Identificador normalizado único |
-| `password` | string | Secreto de demo mantenido solo en memoria durante la sesión de registro |
-| `displayName` | string | Nombre mostrado por la pantalla de login existente |
+| `email` | string | Identificador normalizado único dentro de la colección de registro de esta sesión |
 
-La nueva cuenta se añade a la colección mutable en memoria compartida por los adaptadores de registro y autenticación. La configuración de cuentas de demo ya existente y su comportamiento previo de indisponibilidad no cambian antes de crear una cuenta. Tras registrar una cuenta, esa cuenta puede utilizarse en el login durante la sesión actual.
+Solo se conserva el correo normalizado necesario para prevenir duplicados. Nombre y contraseña se descartan al completar el intento. `RegistrationRecord` no es `DemoAccount` y no se añade a la colección usada por `InMemoryAuthGateway`. Los emails de `VITE_DEMO_USERS` se excluyen de la unicidad de registro; solo se comparan los registros creados por este flujo durante la sesión actual. El login y su comportamiento de indisponibilidad/configuración permanecen sin cambios.
+
+## RegistrationDiagnosticEvent (infraestructura)
+
+Evento local de diagnóstico con campos allowlist:
+
+| Campo | Tipo | Regla |
+|---|---|---|
+| `event` | literal | Nombre fijo del evento de registro |
+| `outcome` | unión literal | Resultado de registro permitido (`created`, `invalid`, `email-already-registered`, `unavailable`) |
+| `reasonCode` | unión literal | Código no sensible para la categoría del resultado |
+
+El adaptador mantiene como máximo 100 eventos recientes y contadores por resultado únicamente en memoria. No incluye valores del formulario, correo, contraseña, confirmación ni detalles crudos de excepciones, y no envía datos por red.
 
 ## RegisterAccountResult (aplicación)
 
 Estados posibles:
 
-- `created`: cuenta demo añadida a la colección en memoria; la UI navega a `/login` con aviso de éxito.
+- `created`: registro añadido a la colección efímera de registro, separada de autenticación; la UI navega a `/login` con aviso de éxito.
 - `email-already-registered`: correo normalizado duplicado; la UI informa junto al campo de correo y mantiene el formulario.
 - `unavailable`: error inesperado del gateway; la UI muestra el error general y mantiene el formulario.
 - `invalid`: el caso de uso rechaza los datos y devuelve errores de campo; el gateway no se invoca.
