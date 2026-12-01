@@ -44,6 +44,7 @@ Como nuevo cliente, quiero recibir indicaciones junto a los campos que necesitan
 4. **Given** contraseñas que no coinciden, **When** se valida el formulario, **Then** se muestra el error junto a la confirmación y no se intenta crear la cuenta.
 5. **Given** que el usuario corrige un campo inválido, **When** el nuevo valor cumple sus reglas, **Then** desaparece el error de ese campo.
 6. **Given** un error asociado a un campo, **When** una tecnología de asistencia recorre ese campo, **Then** el error se anuncia como parte de su descripción accesible.
+7. **Given** una cuenta que ya existe con el mismo correo, **When** el usuario intenta registrarlo de nuevo, **Then** se informa el problema junto al correo y no se crea una cuenta duplicada.
 
 ---
 
@@ -123,6 +124,7 @@ Como visitante, quiero que el registro sea claro y utilizable tanto en escritori
 - **FR-017**: La interfaz DEBE funcionar desde 320 px de ancho sin desplazamiento horizontal.
 - **FR-018**: Los campos, errores, alertas y navegación DEBEN ser accesibles mediante teclado y tecnologías de asistencia, con etiquetas asociadas, foco visible y contraste suficiente para WCAG 2.1 nivel AA.
 - **FR-019**: La pantalla de registro DEBE estar disponible en `/registro`; abrir `/login` DEBE mostrar la pantalla de inicio de sesión existente.
+- **FR-020**: El sistema DEBE impedir la creación de otra cuenta con un correo ya registrado, ignorando mayúsculas y espacios periféricos, e informar el conflicto junto al correo.
 
 ### Key Entities
 
@@ -143,7 +145,7 @@ Como visitante, quiero que el registro sea claro y utilizable tanto en escritori
 
 ## Assumptions
 
-- El servicio responsable de crear cuentas está disponible como dependencia del flujo; sus reglas de persistencia, verificación de identidad y operación remota quedan fuera de esta especificación. Un fallo o rechazo se comunica como error y nunca como creación exitosa.
+- El repositorio no incluye un servicio real de registro ni backend. Para esta demostración, las cuentas nuevas se crean en memoria y están disponibles durante la sesión actual; se pierden al recargar o cerrar la aplicación. Esta funcionalidad no es apropiada para cuentas ni credenciales reales.
 - El límite máximo de contraseña es 128 caracteres y el nombre completo admite de 1 a 80 caracteres, siguiendo los límites usados por las cuentas de demostración existentes; el correo admite hasta 254 caracteres.
 - Los espacios periféricos del correo se eliminan antes de validarlo y compararlo; la contraseña se conserva exactamente como se ingresó.
 - `/login` representa la pantalla de inicio de sesión ya existente. Esta feature habilita la navegación hacia ella, pero no modifica su flujo de autenticación ni implementa recuperación de contraseña.

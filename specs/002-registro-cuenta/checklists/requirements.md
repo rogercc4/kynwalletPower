@@ -31,4 +31,4 @@
 
 ## Notes
 
-- Validation reviewed the registration flow, field and terms validation, service failure, navigation, responsive behavior, accessibility, and out-of-scope social authentication against the user-provided requirements.
+- Validation reviewed the registration flow, field and terms validation, duplicate email handling, memory-only demo limitation, service failure, navigation, responsive behavior, accessibility, and out-of-scope social authentication against the user-provided requirements.
