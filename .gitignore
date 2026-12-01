@@ -3,12 +3,15 @@ node_modules/
 dist/
 build/
 coverage/
+playwright-report/
+test-results/
 *.log
 
 # Variables de entorno locales (Constitución 5.3)
-.env
 .env.local
-.env.*.local
+.env
+.env.*
+!.env.example
 
 # Sistema y editores
 .DS_Store

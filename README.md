@@ -1,11 +1,15 @@
-# KynWallet · Inicio de sesión (demo)
+# KynWallet · Acceso y registro (demo)
 
-Demostración funcional, solo del lado del cliente, de la pantalla de inicio de sesión de la
-billetera virtual KynWallet. Reproduce el diseño de Figma
+Demostración funcional, solo del lado del cliente, de las pantallas de inicio de sesión y registro
+de la billetera virtual KynWallet. El login reproduce el diseño de Figma
 ([01 · Login](https://www.figma.com/design/f7uDsv8sh6ZOtK2OitTqtg/Billetera-Virtual---Prototipos?node-id=2-2)),
 valida los campos y simula la autenticación contra cuentas ficticias, sin backend ni base de datos.
+El registro está disponible en `/registro`, valida los datos, mantiene solo el correo normalizado
+en memoria durante la sesión y redirige a `/login` al completarse. Los registros nuevos no son
+credenciales de login y los diagnósticos son efímeros y no incluyen datos del formulario.
 
 Especificación, plan y tareas: [`specs/001-login-billetera/`](specs/001-login-billetera/).
+Registro: [`specs/002-registro-cuenta/`](specs/002-registro-cuenta/).
 
 ## Requisitos
 
@@ -39,6 +43,7 @@ VITE_DEMO_USERS=[{"email":"tu.correo@example.com","password":"minimo-8-caractere
 | `npm run build`                   | Typecheck y build de producción en `dist/`                                                                                                            |
 | `npm run preview`                 | Sirve el build de producción                                                                                                                          |
 | `npm test`                        | Ejecuta las pruebas una vez                                                                                                                           |
+| `npm run test:e2e`                | Pruebas Playwright de viewport y teclado (instalar antes Chromium con `npx playwright install chromium`)                                              |
 | `npm run test:watch`              | Pruebas en modo observación                                                                                                                           |
 | `npm run test:coverage`           | Pruebas con cobertura (umbral: 80 %)                                                                                                                  |
 | `npm run lint` / `npm run format` | ESLint / Prettier                                                                                                                                     |
@@ -51,14 +56,15 @@ Clean Architecture ligera. Las dependencias apuntan hacia el dominio y ESLint lo
 ```text
 src/
 ├── domain/          # Tipos, reglas de validación y textos. Sin React.
-├── application/     # Caso de uso `authenticate` y puerto `AuthGateway`
-├── infrastructure/  # `InMemoryAuthGateway` (simulación, 1 s) y `loadDemoAccounts`
+├── application/     # Casos de uso `authenticate`/`registerAccount` y sus puertos
+├── infrastructure/  # Gateways y diagnósticos en memoria; carga de cuentas demo
 ├── ui/
 │   ├── styles/      # Tokens de Figma (`tokens.css`) y estilos globales
 │   ├── components/  # Button, TextField, PasswordField, Checkbox, SocialButton, Divider, Alert
 │   ├── layout/      # BrandPanel
-│   └── features/login/  # LoginScreen, LoginForm, WelcomeView, reducer y hook
-├── App.tsx
+│   ├── features/login/  # LoginScreen, LoginForm, WelcomeView, reducer y hook
+│   └── features/registration/  # RegistrationScreen y RegistrationForm
+├── App.tsx             # Rutas mínimas /, /login y /registro
 └── main.tsx         # Raíz de composición (inyección de dependencias)
 ```
 
@@ -73,5 +79,7 @@ requisito que verifica (por ejemplo, `US2-1`, `FR-012`) para mantener la trazabi
   en `src/ui/styles/tokens.css`). Detalle en `specs/001-login-billetera/research.md` (R3).
 - Los iconos de Google, Apple y del control de visibilidad son los marcadores de posición del
   diseño de Figma.
-- Fuera de alcance: recuperar contraseña, registro, acceso con Google/Apple, persistencia de
-  "Recordarme" y bloqueo por intentos fallidos. Al activarlos se muestra un aviso.
+- El registro es demostrativo: no usa backend, no persiste datos y no habilita autenticación de
+  cuentas nuevas. La URL oficial de términos está pendiente; no liberar con un enlace temporal.
+- Fuera de alcance: recuperación de contraseña, autenticación social, persistencia de "Recordarme"
+  y bloqueo por intentos fallidos. Los botones sociales muestran un aviso.

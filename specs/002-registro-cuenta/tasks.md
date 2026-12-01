@@ -24,7 +24,7 @@ description: "Tareas de implementación para el registro de cuenta KynWallet"
 
 **Purpose**: Preparar datos ficticios reutilizables para pruebas, sin alterar la aplicación.
 
-- [ ] T001 [P] Añadir `TEST_REGISTRATION` con correo `.test` y valores ficticios al fixture compartido en `src/test/fixtures.ts`; no usar credenciales reales ni incluirlas en producción.
+- [X] T001 [P] Añadir `TEST_REGISTRATION` con correo `.test` y valores ficticios al fixture compartido en `src/test/fixtures.ts`; no usar credenciales reales ni incluirlas en producción.
 
 ---
 
@@ -32,8 +32,8 @@ description: "Tareas de implementación para el registro de cuenta KynWallet"
 
 **Purpose**: Implementar la fuente única de validación que bloquea cualquier registro inválido antes de que las historias de UI o servicio puedan completarse.
 
-- [ ] T002 [P] Escribir pruebas unitarias rojas para campos requeridos, formato y límites, normalización de correo, confirmación y aceptación de términos en `src/domain/registration.test.ts`; cubrir los escenarios FR-004–FR-009 y FR-020.
-- [ ] T003 Implementar `RegistrationFormData`, `RegistrationErrors` y `validateRegistration` en `src/domain/registration.ts`, y centralizar los textos necesarios en `src/domain/messages.ts`. Aplicar las definiciones canónicas de [data-model.md](./data-model.md): `RegistrationFormData.fullName`, `RegistrationFormData.email`, `RegistrationFormData.password`, `RegistrationFormData.confirmPassword` y `RegistrationFormData.acceptedTerms`; reutilizar los validadores y límites existentes, sin duplicar constantes.
+- [X] T002 [P] Escribir pruebas unitarias rojas para campos requeridos, formato y límites, normalización de correo, confirmación y aceptación de términos en `src/domain/registration.test.ts`; cubrir los escenarios FR-004–FR-009 y FR-020.
+- [X] T003 Implementar `RegistrationFormData`, `RegistrationErrors` y `validateRegistration` en `src/domain/registration.ts`, y centralizar los textos necesarios en `src/domain/messages.ts`. Aplicar las definiciones canónicas de [data-model.md](./data-model.md): `RegistrationFormData.fullName`, `RegistrationFormData.email`, `RegistrationFormData.password`, `RegistrationFormData.confirmPassword` y `RegistrationFormData.acceptedTerms`; reutilizar los validadores y límites existentes, sin duplicar constantes.
 
 **Checkpoint**: validación pura disponible y probada; ningún caso de uso debe enviar datos inválidos al gateway.
 
@@ -49,17 +49,17 @@ description: "Tareas de implementación para el registro de cuenta KynWallet"
 
 > Escribir primero y confirmar que fallan antes de implementar el caso de uso, gateway, pantalla o navegación.
 
-- [ ] T004 [P] [US1] Escribir pruebas de `registerAccount` para validar el envío válido, impedir llamadas al gateway si el dominio devuelve errores y mapear el resultado del puerto en `src/application/registerAccount.test.ts`.
-- [ ] T005 [P] [US1] Escribir pruebas contractuales del adaptador para creación, email duplicado normalizado dentro de la colección de registro, exclusión de `VITE_DEMO_USERS`, separación de `InMemoryAuthGateway`, ausencia de persistencia y descarte de nombre/contraseña en `src/infrastructure/InMemoryRegistrationGateway.test.ts`; usar `RegistrationRecord.email` según [data-model.md](./data-model.md).
-- [ ] T006 [P] [US1] Escribir prueba funcional de envío válido, botón ocupado y prevención de doble envío en `src/ui/features/registration/RegistrationForm.test.tsx`, usando `TEST_REGISTRATION`.
-- [ ] T007 [P] [US1] Escribir pruebas de integración de `/registro`, redirección a `/login`, aviso de éxito accesible, auditoría `expectNoA11yViolations` del estado de éxito y comportamiento de autenticación sin cambios en `src/App.test.tsx`; preservar la ruta `/` como login.
+- [X] T004 [P] [US1] Escribir pruebas de `registerAccount` para validar el envío válido, impedir llamadas al gateway si el dominio devuelve errores y mapear el resultado del puerto en `src/application/registerAccount.test.ts`.
+- [X] T005 [P] [US1] Escribir pruebas contractuales del adaptador para creación, email duplicado normalizado dentro de la colección de registro, exclusión de `VITE_DEMO_USERS`, separación de `InMemoryAuthGateway`, ausencia de persistencia y descarte de nombre/contraseña en `src/infrastructure/InMemoryRegistrationGateway.test.ts`; usar `RegistrationRecord.email` según [data-model.md](./data-model.md).
+- [X] T006 [P] [US1] Escribir prueba funcional de envío válido, botón ocupado y prevención de doble envío en `src/ui/features/registration/RegistrationForm.test.tsx`, usando `TEST_REGISTRATION`.
+- [X] T007 [P] [US1] Escribir pruebas de integración de `/registro`, redirección a `/login`, aviso de éxito accesible, auditoría `expectNoA11yViolations` del estado de éxito y comportamiento de autenticación sin cambios en `src/App.test.tsx`; preservar la ruta `/` como login.
 
 ### Implementation for User Story 1
 
-- [ ] T008 [US1] Crear el puerto `RegistrationGateway` y el caso de uso `registerAccount` en `src/application/ports/RegistrationGateway.ts` y `src/application/registerAccount.ts`; validar antes de invocar el puerto, y convertir resultados de gateway en `RegisterAccountResult`.
-- [ ] T009 [US1] Implementar `InMemoryRegistrationGateway` en `src/infrastructure/InMemoryRegistrationGateway.ts`: añadir solo el correo normalizado a una colección separada de sesión, descartar nombre y contraseña y rechazar correos previos del mismo flujo tras `normalizeEmail`; no consultar ni modificar la colección de autenticación. Respetar en [data-model.md](./data-model.md) el campo `RegistrationRecord.email`.
-- [ ] T010 [US1] Crear `RegistrationScreen` y el flujo de éxito de `RegistrationForm` en `src/ui/features/registration/RegistrationScreen.tsx`, `src/ui/features/registration/RegistrationScreen.module.css`, `src/ui/features/registration/RegistrationForm.tsx` y `src/ui/features/registration/RegistrationForm.module.css`; reutilizar `TextField`, `PasswordField`, `Button`, `Checkbox`, `SocialButton`, `Divider`, `Alert` y `BrandPanel`, manteniendo el copy de login por defecto. Representar los campos según `RegistrationFormData.fullName`, `.email`, `.password`, `.confirmPassword` y `.acceptedTerms` de [data-model.md](./data-model.md).
-- [ ] T011 [US1] Conectar el caso de uso y la navegación en `src/main.tsx` y `src/App.tsx`: mostrar login en `/` y `/login`, registro en `/registro`, manejar `pushState`/`popstate` y pasar el aviso de éxito a login. No modificar `src/infrastructure/InMemoryAuthGateway.ts` ni permitir autenticar cuentas creadas por el registro.
+- [X] T008 [US1] Crear el puerto `RegistrationGateway` y el caso de uso `registerAccount` en `src/application/ports/RegistrationGateway.ts` y `src/application/registerAccount.ts`; validar antes de invocar el puerto, y convertir resultados de gateway en `RegisterAccountResult`.
+- [X] T009 [US1] Implementar `InMemoryRegistrationGateway` en `src/infrastructure/InMemoryRegistrationGateway.ts`: añadir solo el correo normalizado a una colección separada de sesión, descartar nombre y contraseña y rechazar correos previos del mismo flujo tras `normalizeEmail`; no consultar ni modificar la colección de autenticación. Respetar en [data-model.md](./data-model.md) el campo `RegistrationRecord.email`.
+- [X] T010 [US1] Crear `RegistrationScreen` y el flujo de éxito de `RegistrationForm` en `src/ui/features/registration/RegistrationScreen.tsx`, `src/ui/features/registration/RegistrationScreen.module.css`, `src/ui/features/registration/RegistrationForm.tsx` y `src/ui/features/registration/RegistrationForm.module.css`; reutilizar `TextField`, `PasswordField`, `Button`, `Checkbox`, `SocialButton`, `Divider`, `Alert` y `BrandPanel`, manteniendo el copy de login por defecto. Representar los campos según `RegistrationFormData.fullName`, `.email`, `.password`, `.confirmPassword` y `.acceptedTerms` de [data-model.md](./data-model.md).
+- [X] T011 [US1] Conectar el caso de uso y la navegación en `src/main.tsx` y `src/App.tsx`: mostrar login en `/` y `/login`, registro en `/registro`, manejar `pushState`/`popstate` y pasar el aviso de éxito a login. No modificar `src/infrastructure/InMemoryAuthGateway.ts` ni permitir autenticar cuentas creadas por el registro.
 
 **Checkpoint**: la historia P1 completa funciona por sí sola con cuenta en memoria y ruta de éxito.
 
@@ -75,13 +75,13 @@ description: "Tareas de implementación para el registro de cuenta KynWallet"
 
 > Añadir pruebas antes del comportamiento de validación visible.
 
-- [ ] T012 [P] [US2] Añadir pruebas funcionales en `src/ui/features/registration/RegistrationForm.test.tsx` para errores inline de nombre, correo, contraseña, confirmación y términos; probar blur, envío, corrección, foco, correo duplicado, recorrido completo con teclado y `expectNoA11yViolations` para estados inicial, inválido y corregido.
-- [ ] T013 [P] [US2] Añadir pruebas para el estado inválido del checkbox, etiqueta y mensaje asociado accesiblemente en `src/ui/components/Checkbox/Checkbox.test.tsx`.
+- [X] T012 [P] [US2] Añadir pruebas funcionales en `src/ui/features/registration/RegistrationForm.test.tsx` para errores inline de nombre, correo, contraseña, confirmación y términos; probar blur, envío, corrección, foco, correo duplicado, recorrido completo con teclado y `expectNoA11yViolations` para estados inicial, inválido y corregido.
+- [X] T013 [P] [US2] Añadir pruebas para el estado inválido del checkbox, etiqueta y mensaje asociado accesiblemente en `src/ui/components/Checkbox/Checkbox.test.tsx`.
 
 ### Implementation for User Story 2
 
-- [ ] T014 [US2] Extender `Checkbox` en `src/ui/components/Checkbox/Checkbox.tsx` y `src/ui/components/Checkbox/Checkbox.module.css` con error opcional, `aria-invalid` y asociación `aria-describedby`, sin cambiar el comportamiento de sus consumidores actuales.
-- [ ] T015 [US2] Conectar `validateRegistration` con blur, envío y corrección de campos en `src/ui/features/registration/RegistrationForm.tsx` y `src/ui/features/registration/RegistrationForm.module.css`; mostrar el conflicto de email duplicado inline y mover el foco al primer error. Usar `RegistrationFormData.fullName`, `.email`, `.password`, `.confirmPassword` y `.acceptedTerms` de [data-model.md](./data-model.md) como fuente canónica.
+- [X] T014 [US2] Extender `Checkbox` en `src/ui/components/Checkbox/Checkbox.tsx` y `src/ui/components/Checkbox/Checkbox.module.css` con error opcional, `aria-invalid` y asociación `aria-describedby`, sin cambiar el comportamiento de sus consumidores actuales.
+- [X] T015 [US2] Conectar `validateRegistration` con blur, envío y corrección de campos en `src/ui/features/registration/RegistrationForm.tsx` y `src/ui/features/registration/RegistrationForm.module.css`; mostrar el conflicto de email duplicado inline y mover el foco al primer error. Usar `RegistrationFormData.fullName`, `.email`, `.password`, `.confirmPassword` y `.acceptedTerms` de [data-model.md](./data-model.md) como fuente canónica.
 
 **Checkpoint**: todas las reglas de validación se muestran inline y bloquean la creación hasta corregirse.
 
@@ -95,11 +95,11 @@ description: "Tareas de implementación para el registro de cuenta KynWallet"
 
 ### Tests for User Story 3
 
-- [ ] T016 [US3] Escribir pruebas rojas de fallo inesperado, mensaje genérico, permanencia en `/registro`, retención de datos, reintento y `expectNoA11yViolations` del error general en `src/ui/features/registration/RegistrationForm.test.tsx` y `src/application/registerAccount.test.ts`.
+- [X] T016 [US3] Escribir pruebas rojas de fallo inesperado, mensaje genérico, permanencia en `/registro`, retención de datos, reintento y `expectNoA11yViolations` del error general en `src/ui/features/registration/RegistrationForm.test.tsx` y `src/application/registerAccount.test.ts`.
 
 ### Implementation for User Story 3
 
-- [ ] T017 [US3] Manejar excepciones del gateway como resultado `unavailable` en `src/application/registerAccount.ts` y presentar el `Alert` de error, conservar valores y reactivar el botón en `src/ui/features/registration/RegistrationForm.tsx`; no exponer detalles técnicos ni datos sensibles.
+- [X] T017 [US3] Manejar excepciones del gateway como resultado `unavailable` en `src/application/registerAccount.ts` y presentar el `Alert` de error, conservar valores y reactivar el botón en `src/ui/features/registration/RegistrationForm.tsx`; no exponer detalles técnicos ni datos sensibles.
 
 **Checkpoint**: un error no se presenta como éxito y el usuario puede reintentar sin perder el contexto.
 
@@ -113,12 +113,12 @@ description: "Tareas de implementación para el registro de cuenta KynWallet"
 
 ### Tests for User Story 4
 
-- [ ] T018 [P] [US4] Añadir prueba de activación del enlace «¿Ya tienes cuenta? Inicia sesión», navegación a `/login` y comportamiento atrás/adelante en `src/App.test.tsx`.
-- [ ] T019 [P] [US4] Añadir pruebas para los botones Google y Apple, el texto exacto «Próximamente» y el rol accesible `status` en `src/ui/features/registration/RegistrationForm.test.tsx`.
+- [X] T018 [P] [US4] Añadir prueba de activación del enlace «¿Ya tienes cuenta? Inicia sesión», navegación a `/login` y comportamiento atrás/adelante en `src/App.test.tsx`.
+- [X] T019 [P] [US4] Añadir pruebas para los botones Google y Apple, el texto exacto «Próximamente» y el rol accesible `status` en `src/ui/features/registration/RegistrationForm.test.tsx`.
 
 ### Implementation for User Story 4
 
-- [ ] T020 [US4] Conectar el enlace del footer al callback de navegación SPA y los botones sociales a `Alert` informativo en `src/ui/features/registration/RegistrationForm.tsx` y `src/App.tsx`; no añadir proveedores ni modificar la lógica de login.
+- [X] T020 [US4] Conectar el enlace del footer al callback de navegación SPA y los botones sociales a `Alert` informativo en `src/ui/features/registration/RegistrationForm.tsx` y `src/App.tsx`; no añadir proveedores ni modificar la lógica de login.
 
 **Checkpoint**: los enlaces y opciones sociales visibles responden según el alcance sin iniciar autenticación no implementada.
 
@@ -132,9 +132,9 @@ description: "Tareas de implementación para el registro de cuenta KynWallet"
 
 ### Responsive and visual verification
 
-- [ ] T021 [US5] Añadir Playwright Test como dependencia de desarrollo fijada y script `test:e2e` en `package.json`/`package-lock.json`; crear `playwright.config.ts` y pruebas rojas de 320, 768, 960 y 1440 px en `e2e/registration-responsive.spec.ts` para paneles visibles, ausencia de desbordamiento y recorrido por teclado antes de ajustar CSS.
-- [ ] T022 [US5] Ajustar `src/ui/features/registration/RegistrationScreen.module.css` y, si hace falta, `src/ui/layout/BrandPanel/BrandPanel.module.css` para ocultar completamente la marca en mobile, mantener el formulario dentro del viewport y formar dos paneles en desktop; verificar que fallen correctamente las pruebas de T021 antes de aplicar los estilos.
-- [ ] T023 [US5] Ejecutar las pruebas Playwright y verificar visualmente contra el frame Figma [04 · Registro, nodo `31:2`](https://www.figma.com/design/m3kHZOmuMieJu7QvQwBxaD/Billetera-Virtual---Prototipos--Copy-?node-id=31-2) (1440 × 1024); revisar copy, jerarquía, dimensiones, tipografía, espaciado, tarjeta, campos, acciones, recorrido por teclado, foco y contraste, y registrar resultados en `specs/002-registro-cuenta/quickstart.md`.
+- [X] T021 [US5] Añadir Playwright Test como dependencia de desarrollo fijada y script `test:e2e` en `package.json`/`package-lock.json`; crear `playwright.config.ts` y pruebas rojas de 320, 768, 960 y 1440 px en `e2e/registration-responsive.spec.ts` para paneles visibles, ausencia de desbordamiento y recorrido por teclado antes de ajustar CSS.
+- [X] T022 [US5] Ajustar `src/ui/features/registration/RegistrationScreen.module.css` y, si hace falta, `src/ui/layout/BrandPanel/BrandPanel.module.css` para ocultar completamente la marca en mobile, mantener el formulario dentro del viewport y formar dos paneles en desktop; verificar que fallen correctamente las pruebas de T021 antes de aplicar los estilos.
+- [ ] T023 [US5] Ejecutar las pruebas Playwright y verificar visualmente contra el frame Figma [04 · Registro, nodo `31:2`](https://www.figma.com/design/m3kHZOmuMieJu7QvQwBxaD/Billetera-Virtual---Prototipos--Copy-?node-id=31-2) (1440 × 1024); revisar copy, jerarquía, dimensiones, tipografía, espaciado, tarjeta, campos, acciones, recorrido por teclado, foco y contraste, y registrar resultados en `specs/002-registro-cuenta/quickstart.md`. Pendiente: no se autorizó abrir la app en el navegador; Playwright responsive sí pasó.
 
 **Checkpoint**: layout mobile/desktop validado en navegador y comparado con el frame de referencia.
 
@@ -144,11 +144,11 @@ description: "Tareas de implementación para el registro de cuenta KynWallet"
 
 **Purpose**: Cerrar dependencias de producto, documentación y verificaciones corporativas.
 
-- [ ] T024 [P] Obtener del responsable de producto la URL oficial de términos y conectarla al enlace de `src/ui/features/registration/RegistrationForm.tsx`; comprobar que no queda `href="#"` ni una ruta inexistente.
+- [ ] T024 [P] Obtener del responsable de producto la URL oficial de términos y conectarla al enlace de `src/ui/features/registration/RegistrationForm.tsx`; comprobar que no queda `href="#"` ni una ruta inexistente. Bloqueada: el usuario confirmó que la URL sigue pendiente.
 - [ ] T025 [P] Solicitar aprobación del responsable de diseño para cualquier diferencia de color necesaria para WCAG AA y documentar la decisión en `specs/002-registro-cuenta/research.md`; mantener los tokens accesibles existentes.
-- [ ] T026 Actualizar `README.md` y `specs/002-registro-cuenta/quickstart.md` con `/registro`, navegación, pruebas, la separación respecto a autenticación y advertencia de que los registros/diagnósticos son efímeros y solo ficticios.
-- [ ] T027 Escribir primero pruebas rojas de `RegistrationDiagnostics` para el evento estructurado, `getSnapshot()`, contadores, máximo de 100 eventos y ausencia de datos sensibles (FR-013, SC-006–SC-007) en `src/infrastructure/InMemoryRegistrationDiagnostics.test.ts`; luego implementar el puerto `src/application/ports/RegistrationDiagnostics.ts` y el adaptador `src/infrastructure/InMemoryRegistrationDiagnostics.ts`, inyectarlos desde `src/main.tsx` y registrar solo resultado/código permitido desde `src/application/registerAccount.ts`, sin `console`, red ni persistencia, según [registration-telemetry.md](./contracts/registration-telemetry.md).
-- [ ] T028 Ejecutar `npm run verify` y `npm run test:e2e` desde la raíz; resolver fallos de lint, formato, tipos, cobertura, build, dependencias, licencias o secretos y comprobar que los diagnósticos no exponen valores del formulario en `src/`.
+- [X] T026 Actualizar `README.md` y `specs/002-registro-cuenta/quickstart.md` con `/registro`, navegación, pruebas, la separación respecto a autenticación y advertencia de que los registros/diagnósticos son efímeros y solo ficticios.
+- [X] T027 Escribir primero pruebas rojas de `RegistrationDiagnostics` para el evento estructurado, `getSnapshot()`, contadores, máximo de 100 eventos y ausencia de datos sensibles (FR-013, SC-006–SC-007) en `src/infrastructure/InMemoryRegistrationDiagnostics.test.ts`; luego implementar el puerto `src/application/ports/RegistrationDiagnostics.ts` y el adaptador `src/infrastructure/InMemoryRegistrationDiagnostics.ts`, inyectarlos desde `src/main.tsx` y registrar solo resultado/código permitido desde `src/application/registerAccount.ts`, sin `console`, red ni persistencia, según [registration-telemetry.md](./contracts/registration-telemetry.md).
+- [ ] T028 Ejecutar `npm run verify` y `npm run test:e2e` desde la raíz; resolver fallos de lint, formato, tipos, cobertura, build, dependencias, licencias o secretos y comprobar que los diagnósticos no exponen valores del formulario en `src/`. Pendiente por hallazgos preexistentes: formato de `.github/skills/*.md` y 22 vulnerabilidades auditadas (1 crítica, 1 alta).
 - [ ] T029 Obtener aprobación de un revisor distinto del autor para el PR, comprobar la Constitución y los controles requeridos, y registrar el enlace y resultado de la revisión en `specs/002-registro-cuenta/tasks.md`.
 
 ---

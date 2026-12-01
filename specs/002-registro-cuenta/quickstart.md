@@ -11,7 +11,7 @@ Guía de ejecución y verificación del registro en la demo frontend.
 ## Preparar y ejecutar
 
 ```bash
-npm install
+npm ci
 npx playwright install chromium
 npm run dev
 ```
@@ -33,7 +33,7 @@ npm run verify
 npm run test:e2e
 ```
 
-El resultado esperado es salida exitosa en lint, formato, typecheck, cobertura (≥80 %), build, auditoría de dependencias/licencias y escaneo de secretos.
+El resultado esperado es salida exitosa en lint, formato, typecheck, cobertura (≥80 %), build, auditoría de dependencias/licencias y escaneo de secretos. `npm run test:e2e` ejecuta pruebas de Chromium a 320, 768, 960 y 1440 px, además del recorrido por teclado.
 
 ## Escenarios manuales
 
@@ -54,3 +54,4 @@ El resultado esperado es salida exitosa en lint, formato, typecheck, cobertura (
 | 13 | Comparar a 1440 × 1024 con Figma | Copy, jerarquía, tipografía, espaciado, campos y acciones conservan el diseño aprobado |
 
 Usar únicamente datos ficticios. El registro en memoria no es apropiado para cuentas ni contraseñas reales y se descarta al cerrar o recargar la aplicación.
+Los diagnósticos son efímeros y contienen solo resultado y código de motivo. La URL oficial de términos y condiciones sigue pendiente; no usar un destino inventado ni liberar el formulario hasta recibirlo.

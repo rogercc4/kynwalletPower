@@ -6,3 +6,12 @@ export const TEST_ACCOUNT: DemoAccount = {
   password: 'fixture-pass-01',
   displayName: 'Steven Luna',
 };
+
+/** Datos ficticios exclusivos de pruebas; nunca usar credenciales reales. */
+export const TEST_REGISTRATION = {
+  fullName: 'Ana Rivera',
+  email: 'ana.rivera@example.test',
+  password: 'registro-test-123',
+  confirmPassword: 'registro-test-123',
+  acceptedTerms: true,
+};
